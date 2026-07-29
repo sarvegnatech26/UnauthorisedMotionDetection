@@ -1,0 +1,258 @@
+/* ---------------------------------------------------------------------
+   style.css
+   Responsive dark-themed dashboard for the Unauthorized Motion
+   Detection System.
+--------------------------------------------------------------------- */
+
+:root {
+    --bg-primary: #14100a;
+    --bg-card: #1e1710;
+    --bg-card-hover: #261c11;
+    --border-color: #3a2a15;
+    --text-primary: #f5e9d8;
+    --text-muted: #a8927a;
+    --accent: #ffa726;
+    --safe-color: #4fd67a;
+    --alert-color: #ff5c3d;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* ---------------- Top bar ---------------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--safe-color);
+    box-shadow: 0 0 8px var(--safe-color);
+}
+
+.brand h1 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.clock {
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* ---------------- Dashboard grid ---------------- */
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.gallery-card {
+    grid-column: 1 / -1;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: background-color 0.2s ease;
+}
+
+.card h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.card-header h2 {
+    margin-bottom: 0;
+}
+
+/* ---------------- Live feed ---------------- */
+.feed-wrapper {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feed-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------------- Status badge ---------------- */
+.badge {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-safe {
+    background-color: rgba(41, 199, 111, 0.15);
+    color: var(--safe-color);
+    border: 1px solid rgba(41, 199, 111, 0.4);
+}
+
+.badge-alert {
+    background-color: rgba(255, 77, 94, 0.15);
+    color: var(--alert-color);
+    border: 1px solid rgba(255, 77, 94, 0.4);
+    animation: pulse 1.2s infinite;
+}
+
+.badge-error {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.4);
+}
+
+@keyframes pulse {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.55; }
+    100% { opacity: 1; }
+}
+
+/* ---------------- Stats panel ---------------- */
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.stat-highlight {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+/* ---------------- Gallery ---------------- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: #000;
+    aspect-ratio: 4 / 3;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item .timestamp {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: #fff;
+}
+
+.gallery-empty {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* ---------------- Responsive breakpoints ---------------- */
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+    .dashboard {
+        padding: 14px;
+        gap: 14px;
+    }
+}

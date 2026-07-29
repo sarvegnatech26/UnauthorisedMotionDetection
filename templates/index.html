@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unauthorized Motion Detection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <h1>Unauthorized Motion Detection System</h1>
+        </div>
+        <div id="clock" class="clock">--:--:--</div>
+    </header>
+
+    <main class="dashboard">
+
+        <!-- Live Camera Feed -->
+        <section class="card feed-card">
+            <div class="card-header">
+                <h2>Live Camera Feed</h2>
+                <span id="statusBadge" class="badge badge-safe">Safe</span>
+            </div>
+            <div class="feed-wrapper">
+                <img id="videoFeed" src="{{ url_for('video_feed') }}" alt="Live camera feed" />
+            </div>
+        </section>
+
+        <!-- Stats Panel -->
+        <section class="card stats-card">
+            <h2>System Overview</h2>
+
+            <div class="stat-row">
+                <span class="stat-label">Current Date</span>
+                <span id="currentDate" class="stat-value">--</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Current Time</span>
+                <span id="currentTime" class="stat-value">--</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Detection Status</span>
+                <span id="statusText" class="stat-value">Initializing…</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Total Motion Events</span>
+                <span id="totalEvents" class="stat-value stat-highlight">0</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Camera</span>
+                <span id="cameraState" class="stat-value">Checking…</span>
+            </div>
+        </section>
+
+        <!-- Recent Captures Gallery -->
+        <section class="card gallery-card">
+            <div class="card-header">
+                <h2>Recent Captured Images</h2>
+            </div>
+            <div id="gallery" class="gallery-grid">
+                <p class="gallery-empty">No motion events captured yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Unauthorized Motion Detection System &mdash; Flask + OpenCV + SQLite</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

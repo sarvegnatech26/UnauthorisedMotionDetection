@@ -1,0 +1,16 @@
+# Environment secrets - NEVER upload this
+.env
+
+# Virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Captured evidence images and database (personal/sensitive data)
+evidence/*.jpg
+database/*.db
+
+# VS Code settings
+.vscode/
